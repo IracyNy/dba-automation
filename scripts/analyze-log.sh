@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+logfile="${1:-logs/database.log}"
 mkdir -p reports
-grep -E '^[0-9-]+ [0-9:]+ ERROR ' \
-logs/database.log > reports/errors.txt
+
+if [[ ! -f "$logfile" ]]; then
+  echo "Filen $logfile saknas." >&2
+  exit 1
+fi
+
+grep -E '^[0-9-]+ [0-9:]+ ERROR ' "$logfile" > reports/errors.txt
