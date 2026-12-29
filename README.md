@@ -16,3 +16,11 @@ Kör skriptet från projektroten:
     ./scripts/analyze-log.sh
 
 Skriptet läser `logs/database.log` och sparar alla ERROR-rader i `reports/errors.txt`.
+
+## Konfigurationsändring
+
+Kör skriptet från projektroten:
+
+    bash scripts/configure.sh
+
+Skriptet ändrar `backup_enabled` till `true` i `config/database.conf`.
